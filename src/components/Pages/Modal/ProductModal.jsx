@@ -71,9 +71,25 @@ const ProductModal = ({ product, onClose }) => {
                 </span>
             </div>
 
-            <p className="text-gray-600 leading-relaxed mb-8 flex-grow">
+            <p className="text-gray-600 leading-relaxed mb-4 flex-grow">
               {product.description}
             </p>
+
+            {/* Min order & bulk discount badges */}
+            {(product.minOrder || product.bulkDiscount) && (
+              <div className="flex flex-wrap gap-2 mb-6">
+                {product.minOrder && (
+                  <span className="text-xs font-bold bg-amber-50 text-amber-700 px-3 py-1.5 rounded-full border border-amber-200">
+                    Min. {product.minOrder} pcs
+                  </span>
+                )}
+                {product.bulkDiscount && (
+                  <span className="text-xs font-bold bg-green-50 text-green-700 px-3 py-1.5 rounded-full border border-green-200">
+                    {product.bulkDiscount.threshold}+ pcs → {currency}{product.bulkDiscount.discountedPrice}/ea
+                  </span>
+                )}
+              </div>
+            )}
 
             <div className="mt-auto pt-4 border-t border-rose-50 shrink-0">
               <button 

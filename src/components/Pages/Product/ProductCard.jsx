@@ -89,9 +89,25 @@ const ProductCard = () => {
                       </div>
                     </div>
 
-                    <p className="text-gray-500 text-sm leading-relaxed mb-6 line-clamp-3 flex-grow">
+                    <p className="text-gray-500 text-sm leading-relaxed mb-4 line-clamp-3 flex-grow">
                       {cakeProduct.description}
                     </p>
+
+                    {/* Min order & bulk discount badges */}
+                    {(cakeProduct.minOrder || cakeProduct.bulkDiscount) && (
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {cakeProduct.minOrder && (
+                          <span className="text-[11px] font-bold bg-amber-50 text-amber-700 px-3 py-1 rounded-full border border-amber-200">
+                            Min. {cakeProduct.minOrder} pcs
+                          </span>
+                        )}
+                        {cakeProduct.bulkDiscount && (
+                          <span className="text-[11px] font-bold bg-green-50 text-green-700 px-3 py-1 rounded-full border border-green-200">
+                            {cakeProduct.bulkDiscount.threshold}+ pcs → {cakeProduct.currency}{cakeProduct.bulkDiscount.discountedPrice}/ea
+                          </span>
+                        )}
+                      </div>
+                    )}
 
                     <button 
                       onClick={(e) => { e.stopPropagation(); addToCart(cakeProduct); }}
