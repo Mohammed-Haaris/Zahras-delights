@@ -127,6 +127,9 @@ const CartModal = () => {
                           <Plus size={14} />
                         </button>
                       </div>
+                      {item.minOrder && (
+                        <span className="text-[10px] text-amber-600 font-semibold">Min. {item.minOrder} pcs</span>
+                      )}
 
                       <p className="font-bold text-rose-600">
                         ${(item.bulkDiscount && item.quantity >= item.bulkDiscount.threshold 

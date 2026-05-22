@@ -60,7 +60,8 @@ export const CartProvider = ({ children }) => {
           item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
-      return [...prevCart, { ...product, quantity: 1 }];
+      const startQuantity = product.minOrder || 1;
+      return [...prevCart, { ...product, quantity: startQuantity }];
     });
     setIsCartOpen(true);
   };
@@ -77,7 +78,12 @@ export const CartProvider = ({ children }) => {
     setCart((prevCart) => 
       prevCart.map((item) => {
         if (item.id === productId) {
-          const newQuantity = Math.max(0, item.quantity + delta);
+          const newQuantity = item.quantity + delta;
+          const minQty = item.minOrder || 1;
+          // If going below minimum order, remove the item
+          if (newQuantity < minQty) {
+            return { ...item, quantity: 0 };
+          }
           return { ...item, quantity: newQuantity };
         }
         return item;

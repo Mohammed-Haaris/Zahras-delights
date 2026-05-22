@@ -39,7 +39,7 @@ const cakeProducts = [
     cakeName: "Banana Oat Muffins (12 pcs)",
     category: "Brownie/Cupcake",
     actualPrice:20,
-    discountPrice: 15,
+    discountPrice: 18,
     currency: "$",
     description:
       "Healthy homemade Banana Oat Muffins Made especially for kids and diabetic-friendly too — no added sugar, just the natural sweetness of ripe bananas and dates.",
@@ -47,10 +47,10 @@ const cakeProducts = [
   },
   {
     id: 5,
-    cakeName: "Arabian Pudding",
+    cakeName: "Arabian Pudding (20 pcs)",
     category: "Desserts",
     actualPrice:20,
-    discountPrice: 15,
+    discountPrice: 18,
     currency: "$",
     description:
       "A traditional creamy bread pudding infused with cardamom and topped with nuts (Umm Ali).",
@@ -66,33 +66,21 @@ const cakeProducts = [
     description:
       "Indulge in Rose Milk Magic A dreamy, creamy rose milk drink designed to wow your guests! Delightful sago pearls, refreshing basil seeds, and delicate basil agar jelly swirl together 🍧✨ Perfect for: Weddings, bridal showers, baby showers, birthday parties, or any special celebration.",
     image: "/images/image_6.jpeg",
+    minOrder: 3,
     bulkDiscount: {
       threshold: 5,
-      discountedPrice: 2.5
+      discountedPrice: 2.70
     }
-
   },
   {
     id: 7,
-    cakeName: "Nawabi Treats",
+    cakeName: "Nawabi Treats✨ (10 pcs)",
     category: "Desserts",
     actualPrice:18,
     discountPrice: 15,
     currency: "$",
     description:
-      "Royal individual kunafa pieces with a crispy exterior and a rich, creamy filling.",
-    image: "/images/image_4.jpeg",
-  },
- 
-  {
-    id: 9,
-    cakeName: "Grand Celebration Kunafa",
-    category: "Desserts",
-    actualPrice:28,
-    discountPrice:20,
-    currency: "$",
-    description:
-      "A large, feast-sized traditional Kunafa pan, golden-brown and soaked in aromatic syrup.",
+      "Layers of golden ghee-roasted vermicelli paired with silky custard cream, creating a rich royal dessert experience in every bite 👑",
     image: "/images/image_3.jpeg",
   },
 ];
