@@ -5,7 +5,7 @@ const cakeProducts = [
     id: 1,
     cakeName: "Double Chocolate Chip Muffins (12 pcs)",
     category: "Brownie/Cupcake",
-    actualPrice:18,
+    actualPrice: 18,
     discountPrice: 15,
     currency: "$",
     description:
@@ -16,7 +16,7 @@ const cakeProducts = [
     id: 2,
     cakeName: "Brown Sugar Brownies (25 pcs)",
     category: "Brownie/Cupcake",
-    actualPrice:25,
+    actualPrice: 25,
     discountPrice: 22,
     currency: "$",
     description:
@@ -27,7 +27,7 @@ const cakeProducts = [
     id: 3,
     cakeName: "Signature Fudgy Brownies (25 pcs)",
     category: "Brownie/Cupcake",
-    actualPrice:22,
+    actualPrice: 22,
     discountPrice: 18,
     currency: "$",
     description:
@@ -38,7 +38,7 @@ const cakeProducts = [
     id: 4,
     cakeName: "Banana Oat Muffins (12 pcs)",
     category: "Brownie/Cupcake",
-    actualPrice:20,
+    actualPrice: 20,
     discountPrice: 18,
     currency: "$",
     description:
@@ -49,7 +49,7 @@ const cakeProducts = [
     id: 5,
     cakeName: "Arabian Pudding (20 pcs)",
     category: "Desserts",
-    actualPrice:20,
+    actualPrice: 20,
     discountPrice: 18,
     currency: "$",
     description:
@@ -60,7 +60,7 @@ const cakeProducts = [
     id: 6,
     cakeName: "Rose Milk",
     category: "Desserts",
-    actualPrice:null,
+    actualPrice: null,
     discountPrice: 3,
     currency: "$",
     description:
@@ -69,14 +69,30 @@ const cakeProducts = [
     minOrder: 3,
     bulkDiscount: {
       threshold: 5,
-      discountedPrice: 2.70
-    }
+      discountedPrice: 2.7,
+    },
   },
   {
     id: 7,
+    cakeName: "Assorted Brownies Box (25 pcs)",
+    category: "Brownie/Cupcake",
+    actualPrice: 30,
+    discountPrice: 27,
+    currency: "$",
+    description: `A box of rich, fudgy brownies topped with four irresistible flavours. Each brownie is baked to perfection with a moist, chocolatey centre and finished with delicious toppings for a fun and indulgent treat. \n\nFlavours included:
+🍪 Biscoff Brownie – topped with crunchy Biscoff crumbs for a caramelised biscuit flavour
+🍫 M&M Chocolate Brownie – loaded with colourful M&M chocolates for a sweet, crunchy bite
+🍪 Oreo Brownie – topped with classic Oreo pieces for the perfect cookies & chocolate combination
+☁️ Marshmallow Brownie – finished with soft marshmallow topping for a sweet, gooey treat
+Perfect for birthdays, gifts, celebrations, or sharing with loved ones 🤎
+Freshly baked with love by Zahra’s Delight ✨`,
+    image: "/images/image_12.jpeg",
+  },
+  {
+    id: 8,
     cakeName: "Nawabi Treats✨ (10 pcs)",
     category: "Desserts",
-    actualPrice:18,
+    actualPrice: 18,
     discountPrice: 15,
     currency: "$",
     description:
