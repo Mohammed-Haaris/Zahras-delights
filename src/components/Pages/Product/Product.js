@@ -108,7 +108,7 @@ Freshly baked with love by Zahra’s Delight ✨`,
     currency: "$",
     description:
       "A soft, moist and delicious whole cake made with ripe bananas and naturally sweet dates. ✨Perfectly marbled, naturally sweetened and baked fresh with love. 💛✨ No refined sugar🍌 Made with ripe bananas🌴 Naturally sweetened with dates🏡 Freshly homemadePerfect for birthdays, gatherings, tea time or simply a sweet treat for the family! 🥰",
-    image: "/images/image_14.jpeg",
+    image: "/images/image.jpeg",
   },
 ];
 
