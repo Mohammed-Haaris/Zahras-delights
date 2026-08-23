@@ -15,7 +15,7 @@ export const useCart = () => {
 export const CartProvider = ({ children }) => {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
-  
+
   // Initialize cart from localStorage
   const [cart, setCart] = useState(() => {
     const savedCart = localStorage.getItem("zahras_delights_cart");
@@ -50,14 +50,17 @@ export const CartProvider = ({ children }) => {
     });
   };
 
-  const isFavorite = (productId) => favorites.some((item) => item.id === productId);
+  const isFavorite = (productId) =>
+    favorites.some((item) => item.id === productId);
 
   const addToCart = (product) => {
     setCart((prevCart) => {
       const existingItem = prevCart.find((item) => item.id === product.id);
       if (existingItem) {
         return prevCart.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
         );
       }
       const startQuantity = product.minOrder || 1;
@@ -75,56 +78,57 @@ export const CartProvider = ({ children }) => {
   };
 
   const updateQuantity = (productId, delta) => {
-    setCart((prevCart) => 
-      prevCart.map((item) => {
-        if (item.id === productId) {
-          const newQuantity = item.quantity + delta;
-          const minQty = item.minOrder || 1;
-          // If going below minimum order, remove the item
-          if (newQuantity < minQty) {
-            return { ...item, quantity: 0 };
+    setCart((prevCart) =>
+      prevCart
+        .map((item) => {
+          if (item.id === productId) {
+            const newQuantity = item.quantity + delta;
+            const minQty = item.minOrder || 1;
+            // If going below minimum order, remove the item
+            if (newQuantity < minQty) {
+              return { ...item, quantity: 0 };
+            }
+            return { ...item, quantity: newQuantity };
           }
-          return { ...item, quantity: newQuantity };
-        }
-        return item;
-      }).filter((item) => item.quantity > 0)
+          return item;
+        })
+        .filter((item) => item.quantity > 0),
     );
   };
-
 
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
   const cartTotal = cart.reduce((total, item) => {
     const basePrice = item.discountPrice || item.price || 0;
-    const price = item.bulkDiscount && item.quantity >= item.bulkDiscount.threshold 
-      ? item.bulkDiscount.discountedPrice 
-      : basePrice;
-    return total + (price * item.quantity);
+    const price =
+      item.bulkDiscount && item.quantity >= item.bulkDiscount.threshold
+        ? item.bulkDiscount.discountedPrice
+        : basePrice;
+    return total + price * item.quantity;
   }, 0);
 
   const favoritesCount = favorites.length;
 
   return (
-    <CartContext.Provider value={{ 
-      cart, 
-      addToCart, 
-      removeFromCart, 
-      clearCart, 
-      cartCount, 
-      cartTotal,
-      updateQuantity,
-      isCartOpen, 
-      toggleCart,
-      favorites,
-      toggleFavorite,
-      isFavorite,
-      favoritesCount,
-      isFavoritesOpen,
-      toggleFavorites
-    }}>
+    <CartContext.Provider
+      value={{
+        cart,
+        addToCart,
+        removeFromCart,
+        clearCart,
+        cartCount,
+        cartTotal,
+        updateQuantity,
+        isCartOpen,
+        toggleCart,
+        favorites,
+        toggleFavorite,
+        isFavorite,
+        favoritesCount,
+        isFavoritesOpen,
+        toggleFavorites,
+      }}
+    >
       {children}
     </CartContext.Provider>
   );
 };
-
-
-

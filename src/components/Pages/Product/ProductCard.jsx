@@ -22,11 +22,14 @@ const ProductCard = () => {
   }, {});
 
   return (
-    <div id="menu" className="bg-[#fffcf9] min-h-screen py-16 px-4 sm:px-6 lg:px-8 font-sans">
+    <div
+      id="menu"
+      className="bg-[#fffcf9] min-h-screen py-16 px-4 sm:px-6 lg:px-8 font-sans"
+    >
       <div className="max-w-7xl mx-auto">
         {Object.entries(groupedProducts).map(([category, products]) => (
           <div key={category} className="mb-20">
-            <motion.h2 
+            <motion.h2
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -55,19 +58,26 @@ const ProductCard = () => {
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                    
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); toggleFavorite(cakeProduct); }}
+
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleFavorite(cakeProduct);
+                      }}
                       className={`absolute top-4 right-4 p-2.5 backdrop-blur-md rounded-full transition-all shadow-sm active:scale-90 z-10 ${
-                        isFavorite(cakeProduct.id) 
-                        ? "bg-rose-500 text-white shadow-rose-200" 
-                        : "bg-white/90 text-rose-300 hover:text-rose-500"
+                        isFavorite(cakeProduct.id)
+                          ? "bg-rose-500 text-white shadow-rose-200"
+                          : "bg-white/90 text-rose-300 hover:text-rose-500"
                       }`}
                     >
-                      <Heart size={18} fill={isFavorite(cakeProduct.id) ? "currentColor" : "none"} />
+                      <Heart
+                        size={18}
+                        fill={
+                          isFavorite(cakeProduct.id) ? "currentColor" : "none"
+                        }
+                      />
                     </button>
                   </div>
-
 
                   {/* Content Section */}
                   <div className="px-4 pb-4 flex-grow flex flex-col">
@@ -76,15 +86,16 @@ const ProductCard = () => {
                         {cakeProduct.cakeName}
                       </h3>
 
-
                       <div className="flex flex-col items-end justify-center mt-1">
                         {cakeProduct.actualPrice && (
                           <span className="text-sm font-medium text-gray-400 line-through decoration-rose-300/80 mb-[-4px]">
-                            {cakeProduct.currency}{cakeProduct.actualPrice}
+                            {cakeProduct.currency}
+                            {cakeProduct.actualPrice}
                           </span>
                         )}
                         <span className="text-2xl font-black text-rose-600 tracking-tight whitespace-nowrap drop-shadow-sm">
-                          {cakeProduct.currency}{cakeProduct.discountPrice || cakeProduct.price}
+                          {cakeProduct.currency}
+                          {cakeProduct.discountPrice || cakeProduct.price}
                         </span>
                       </div>
                     </div>
@@ -103,20 +114,27 @@ const ProductCard = () => {
                         )}
                         {cakeProduct.bulkDiscount && (
                           <span className="text-[11px] font-bold bg-green-50 text-green-700 px-3 py-1 rounded-full border border-green-200">
-                            {cakeProduct.bulkDiscount.threshold}+ pcs → {cakeProduct.currency}{cakeProduct.bulkDiscount.discountedPrice}/ea
+                            {cakeProduct.bulkDiscount.threshold}+ pcs →{" "}
+                            {cakeProduct.currency}
+                            {cakeProduct.bulkDiscount.discountedPrice}/ea
                           </span>
                         )}
                       </div>
                     )}
 
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); addToCart(cakeProduct); }}
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        addToCart(cakeProduct);
+                      }}
                       className="w-full bg-[#2d2d2d] text-white py-4 rounded-[1.5rem] font-bold flex items-center justify-center gap-3 hover:bg-rose-600 transition-all shadow-lg hover:shadow-rose-200 active:scale-95 group/btn mt-auto"
                     >
-                      <ShoppingCart size={18} className="group-hover/btn:animate-bounce" />
+                      <ShoppingCart
+                        size={18}
+                        className="group-hover/btn:animate-bounce"
+                      />
                       Order Now
                     </button>
-
                   </div>
                 </motion.div>
               ))}
@@ -125,9 +143,9 @@ const ProductCard = () => {
         ))}
       </div>
 
-      <ProductModal 
-        product={selectedProduct} 
-        onClose={() => setSelectedProduct(null)} 
+      <ProductModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
       />
     </div>
   );

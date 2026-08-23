@@ -99,6 +99,17 @@ Freshly baked with love by Zahra’s Delight ✨`,
       "Layers of golden ghee-roasted vermicelli paired with silky custard cream, creating a rich royal dessert experience in every bite 👑",
     image: "/images/image_3.jpeg",
   },
+  {
+    id: 9,
+    cakeName: "🍌🤎 Banana Date Marble Cake — Whole Cake 🤎🍌",
+    category: "Brownie/Cupcake",
+    actualPrice: 30,
+    discountPrice: 25,
+    currency: "$",
+    description:
+      "A soft, moist and delicious whole cake made with ripe bananas and naturally sweet dates. ✨Perfectly marbled, naturally sweetened and baked fresh with love. 💛✨ No refined sugar🍌 Made with ripe bananas🌴 Naturally sweetened with dates🏡 Freshly homemadePerfect for birthdays, gatherings, tea time or simply a sweet treat for the family! 🥰",
+    image: "/images/image_19.jpeg",
+  },
 ];
 
 export default cakeProducts;
